@@ -1,1 +1,939 @@
-Kya 😜 Link 🖇️ Chori Karta hai To Science Choching Center Wala 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SK CLASSES - Learning App</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --subtext-color: #64748b;
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --border-color: #e2e8f0;
+            --nav-bg: #ffffff;
+            --chat-self: #dcf8c6;
+            --chat-other: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --subtext-color: #94a3b8;
+            --primary-color: #3b82f6;
+            --primary-dark: #2563eb;
+            --border-color: #334155;
+            --nav-bg: #1e293b;
+            --chat-self: #065f46;
+            --chat-other: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+            padding-bottom: 70px;
+            overflow-x: hidden;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .loader-ring {
+            width: 55px;
+            height: 55px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 18px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            z-index: 9000;
+            text-align: center;
+        }
+        .login-card {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid var(--border-color);
+        }
+        .google-btn {
+            margin-top: 25px;
+            background: #ffffff;
+            color: #333;
+            border: 1px solid #cbd5e1;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--nav-bg);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-icons {
+            display: flex;
+            gap: 18px;
+            font-size: 20px;
+        }
+        .header-icons i {
+            cursor: pointer;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -6px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 50%;
+        }
+
+        /* Sections */
+        .page-section {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.25s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 12px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .card-sub {
+            font-size: 13px;
+            color: var(--subtext-color);
+        }
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        .fav-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        .fav-btn.active {
+            color: #ef4444;
+        }
+
+        /* Bottom Navigation (YouTube Style) */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 6px;
+            z-index: 200;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: var(--subtext-color);
+            cursor: pointer;
+            flex: 1;
+        }
+        .nav-item i {
+            font-size: 19px;
+            margin-bottom: 3px;
+        }
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Chat UI */
+        .chat-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .chat-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .chat-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        .chat-box {
+            height: 55vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            background: var(--card-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .msg {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            background: var(--chat-other);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+        }
+        .msg.self {
+            background: var(--chat-self);
+            align-self: flex-end;
+        }
+        .msg-sender {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+        .chat-input-area {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        /* Profile */
+        .profile-header {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .profile-pic {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--subtext-color);
+            margin-bottom: 4px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="loader-ring"></div>
+        <h2>SK CLASSES</h2>
+        <p style="margin-top:6px; opacity:0.9; font-size:14px;">Loading your classroom...</p>
+    </div>
+
+    <!-- 2. GOOGLE LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-card">
+            <i class="fas fa-graduation-cap" style="font-size: 48px; color: var(--primary-color); margin-bottom: 12px;"></i>
+            <h2>SK CLASSES</h2>
+            <p style="color: var(--subtext-color); font-size: 14px; margin-top: 6px;">Bihar Board Notes, Tests, Batches & Live Doubts</p>
+            <button class="google-btn" onclick="googleLogin()">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G">
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. TOP HEADER -->
+    <header>
+        <div class="brand">
+            <i class="fas fa-book-open"></i> SK CLASSES
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-bell" onclick="openModal('notif-modal')">
+                <span class="badge" id="notif-count">0</span>
+            </i>
+            <i class="fas fa-cog" onclick="openModal('settings-modal')"></i>
+        </div>
+    </header>
+
+    <!-- 4. HOME SECTION -->
+    <div id="home-sec" class="page-section active">
+        <div class="card" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none;">
+            <h3 id="welcome-text">Welcome Student!</h3>
+            <p style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Aaj ka study target complete karein.</p>
+        </div>
+
+        <div class="section-title">
+            <span><i class="fas fa-chalkboard-teacher" style="color:var(--primary-color)"></i> Institute Batches</span>
+        </div>
+        <div id="batches-list">
+            <p class="card-sub">Loading batches...</p>
+        </div>
+
+        <div class="section-title">
+            <span><i class="fas fa-file-alt" style="color:#10b981"></i> Live & Practice Tests</span>
+        </div>
+        <div id="tests-list">
+            <p class="card-sub">Loading tests...</p>
+        </div>
+    </div>
+
+    <!-- 5. COURSES SECTION -->
+    <div id="courses-sec" class="page-section">
+        <div class="section-title">
+            <span><i class="fas fa-layer-group" style="color:var(--primary-color)"></i> All Courses & PDF Notes</span>
+        </div>
+        <p class="card-sub" style="margin-bottom: 12px;">Course par tap karke PDF Notes aur Test Links kholein.</p>
+        <div id="courses-list">
+            <p class="card-sub">Loading courses...</p>
+        </div>
+    </div>
+
+    <!-- 6. FAVORITE SECTION -->
+    <div id="fav-sec" class="page-section">
+        <div class="section-title">
+            <span><i class="fas fa-heart" style="color:#ef4444"></i> Favorite Courses & PDFs</span>
+        </div>
+        <div id="fav-list">
+            <p class="card-sub">Abhi koi favorite item nahi hai.</p>
+        </div>
+    </div>
+
+    <!-- 7. CHAT SECTION (Group & Admin) -->
+    <div id="chat-sec" class="page-section">
+        <div class="chat-tabs">
+            <div class="chat-tab active" id="tab-group" onclick="switchChat('group')">
+                <i class="fas fa-users"></i> Group Chat
+            </div>
+            <div class="chat-tab" id="tab-admin" onclick="switchChat('admin')">
+                <i class="fas fa-user-shield"></i> Admin Chat
+            </div>
+        </div>
+        <div class="chat-box" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Message likhein...">
+            <button class="btn" style="margin-top:0;" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- 8. PROFILE SECTION -->
+    <div id="profile-sec" class="page-section">
+        <div class="card profile-header">
+            <img id="prof-img" src="https://via.placeholder.com/100" class="profile-pic" alt="Profile">
+            <h3 id="prof-display-name">Student Name</h3>
+            <p class="card-sub" id="prof-display-meta">Class: -- | Roll No: --</p>
+        </div>
+
+        <div class="card">
+            <h4 style="margin-bottom: 12px;">Edit Student Profile</h4>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="inp-name" placeholder="Apna naam likhein">
+            </div>
+            <div class="form-group">
+                <label>Class (e.g. Class 10 / Class 11)</label>
+                <input type="text" id="inp-class" placeholder="Class 11">
+            </div>
+            <div class="form-group">
+                <label>Roll Number</label>
+                <input type="text" id="inp-roll" placeholder="Roll No. 01">
+            </div>
+            <div class="form-group">
+                <label>Profile Photo URL</label>
+                <input type="text" id="inp-photo" placeholder="Image link paste karein">
+            </div>
+            <button class="btn" style="width:100%; justify-content:center;" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Save Profile
+            </button>
+        </div>
+
+        <!-- Admin Data Add Button -->
+        <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top: 8px;" onclick="openModal('admin-modal')">
+            <i class="fas fa-plus-circle"></i> Admin Panel: Add Course / PDF / Batch / Test
+        </button>
+
+        <button class="btn" style="width:100%; justify-content:center; background:#ef4444; margin-top: 10px;" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <!-- 9. BOTTOM NAVIGATION (YouTube Style) -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home-sec', this)">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('courses-sec', this)">
+            <i class="fas fa-book"></i>
+            <span>Courses</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('fav-sec', this)">
+            <i class="fas fa-heart"></i>
+            <span>Favorite</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('chat-sec', this)">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('profile-sec', this)">
+            <i class="fas fa-user-circle"></i>
+            <span>Profile</span>
+        </div>
+    </nav>
+
+    <!-- MODAL: COURSE DETAILS (PDF Notes, Batches, Tests, Copy Link) -->
+    <div id="course-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="cd-title">Course Details</h3>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="closeModal('course-detail-modal')"></i>
+            </div>
+            <p id="cd-desc" class="card-sub" style="margin-bottom: 12px;"></p>
+            
+            <div class="card">
+                <h4><i class="fas fa-file-pdf" style="color:#ef4444;"></i> PDF Notes</h4>
+                <p class="card-sub" id="cd-pdf-name">Chapter Notes PDF</p>
+                <a id="cd-pdf-link" href="#" target="_blank" class="btn"><i class="fas fa-download"></i> Open / Download PDF</a>
+            </div>
+
+            <div class="card">
+                <h4><i class="fas fa-link" style="color:var(--primary-color);"></i> Test & Course Link</h4>
+                <p class="card-sub" id="cd-test-link-text" style="word-break: break-all;"></p>
+                <button class="btn btn-outline" onclick="copyCourseLink()"><i class="fas fa-copy"></i> Copy Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NOTIFICATIONS -->
+    <div id="notif-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="closeModal('notif-modal')"></i>
+            </div>
+            <div id="notif-list">
+                <p class="card-sub">Koi nayi notification nahi hai.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SETTINGS (2 Themes) -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> App Settings</h3>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="closeModal('settings-modal')"></i>
+            </div>
+            <p style="font-weight:600; margin-bottom:10px;">Select App Theme (2 Themes):</p>
+            <div style="display:flex; gap:10px;">
+                <button class="btn" style="flex:1; justify-content:center; background:#f8fafc; color:#0f172a; border:1px solid #cbd5e1;" onclick="setTheme('light')">
+                    <i class="fas fa-sun"></i> Light Theme
+                </button>
+                <button class="btn" style="flex:1; justify-content:center; background:#0f172a; color:#f8fafc;" onclick="setTheme('dark')">
+                    <i class="fas fa-moon"></i> Dark Theme
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADMIN ADD CONTENT TO FIREBASE -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Data to Firebase</h3>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="closeModal('admin-modal')"></i>
+            </div>
+            <div class="form-group">
+                <label>Category Chunein</label>
+                <select id="admin-type">
+                    <option value="courses">New Course + PDF + Link</option>
+                    <option value="batches">Institute Batch</option>
+                    <option value="tests">Online Test (with Copy Link)</option>
+                    <option value="notifications">New Notification</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Title / Name</label>
+                <input type="text" id="admin-title" placeholder="e.g. Class 11 Physics Ch-1">
+            </div>
+            <div class="form-group">
+                <label>Description / Time / Details</label>
+                <input type="text" id="admin-desc" placeholder="e.g. Complete Notes & Objective Test">
+            </div>
+            <div class="form-group">
+                <label>PDF Link (Google Drive / URL)</label>
+                <input type="text" id="admin-pdf" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>Test / Shareable Link</label>
+                <input type="text" id="admin-link" placeholder="https://...">
+            </div>
+            <button class="btn" style="width:100%; justify-content:center;" onclick="addFirebaseData()">
+                <i class="fas fa-cloud-upload-alt"></i> Publish to Firebase
+            </button>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK & LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCEUD03BTAxxK3v-CXezDcFZPK5UH2pnL8",
+            authDomain: "sk-classes-web.firebaseapp.com",
+            projectId: "sk-classes-web",
+            storageBucket: "sk-classes-web.firebasestorage.app",
+            messagingSenderId: "362440834025",
+            appId: "1:362440834025:web:15de880aafc697e1d08f78",
+            measurementId: "G-19PS2X0PL0"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
+        let currentChatType = 'group';
+        let currentSelectedLink = '';
+        let favorites = JSON.parse(localStorage.getItem('sk_favs') || '[]');
+        let allCoursesData = [];
+
+        // Theme Init
+        const savedTheme = localStorage.getItem('sk_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        window.setTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('sk_theme', theme);
+            closeModal('settings-modal');
+        };
+
+        // Splash & Auth Check
+        onAuthStateChanged(auth, async (user) => {
+            setTimeout(async () => {
+                document.getElementById('splash-screen').style.display = 'none';
+                if (user) {
+                    currentUser = user;
+                    document.getElementById('login-screen').style.display = 'none';
+                    await loadUserProfile();
+                    initAppListeners();
+                } else {
+                    document.getElementById('login-screen').style.display = 'flex';
+                }
+            }, 1500);
+        });
+
+        window.googleLogin = async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                alert("Login Error: " + err.message + "\n(Note: Firebase Console me Authentication > Sign-in method me Google ko Enable zaroor karein)");
+            }
+        };
+
+        window.logoutUser = () => signOut(auth);
+
+        // Load & Save Profile
+        async function loadUserProfile() {
+            const userRef = doc(db, "users", currentUser.uid);
+            const snap = await getDoc(userRef);
+            let data = {
+                name: currentUser.displayName || "Student",
+                className: "Class 11",
+                rollNo: "Not Set",
+                photo: currentUser.photoURL || "https://via.placeholder.com/100"
+            };
+            if (snap.exists()) {
+                data = { ...data, ...snap.data() };
+            } else {
+                await setDoc(userRef, data);
+            }
+            updateProfileUI(data);
+        }
+
+        function updateProfileUI(data) {
+            document.getElementById('welcome-text').innerText = `Namaste, ${data.name}!`;
+            document.getElementById('prof-display-name').innerText = data.name;
+            document.getElementById('prof-display-meta').innerText = `Class: ${data.className} | Roll No: ${data.rollNo}`;
+            document.getElementById('prof-img').src = data.photo;
+            document.getElementById('inp-name').value = data.name;
+            document.getElementById('inp-class').value = data.className;
+            document.getElementById('inp-roll').value = data.rollNo;
+            document.getElementById('inp-photo').value = data.photo;
+        }
+
+        window.saveProfile = async () => {
+            const data = {
+                name: document.getElementById('inp-name').value,
+                className: document.getElementById('inp-class').value,
+                rollNo: document.getElementById('inp-roll').value,
+                photo: document.getElementById('inp-photo').value || currentUser.photoURL
+            };
+            await setDoc(doc(db, "users", currentUser.uid), data, { merge: true });
+            updateProfileUI(data);
+            alert("Profile Saved!");
+        };
+
+        // Load Live Data from Firebase
+        function initAppListeners() {
+            // Courses
+            onSnapshot(collection(db, "courses"), (snap) => {
+                allCoursesData = [];
+                let html = '';
+                snap.forEach((docSnap) => {
+                    const item = { id: docSnap.id, ...docSnap.data() };
+                    allCoursesData.push(item);
+                    const isFav = favorites.includes(item.id) ? 'active' : '';
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <div onclick="openCourseDetail('${item.id}')" style="cursor:pointer; flex:1;">
+                                    <div class="card-title">${item.title}</div>
+                                    <div class="card-sub">${item.desc}</div>
+                                </div>
+                                <button class="fav-btn ${isFav}" onclick="toggleFav('${item.id}')">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                            <button class="btn" onclick="openCourseDetail('${item.id}')">Open PDF & Links</button>
+                        </div>`;
+                });
+                document.getElementById('courses-list').innerHTML = html || '<p class="card-sub">No courses yet. Admin panel se add karein.</p>';
+                renderFavorites();
+            });
+
+            // Batches
+            onSnapshot(collection(db, "batches"), (snap) => {
+                let html = '';
+                snap.forEach((d) => {
+                    const b = d.data();
+                    html += `<div class="card">
+                        <div class="card-title">${b.title}</div>
+                        <div class="card-sub">${b.desc}</div>
+                    </div>`;
+                });
+                document.getElementById('batches-list').innerHTML = html || '<p class="card-sub">No batches added yet.</p>';
+            });
+
+            // Tests
+            onSnapshot(collection(db, "tests"), (snap) => {
+                let html = '';
+                snap.forEach((d) => {
+                    const t = d.data();
+                    html += `<div class="card">
+                        <div class="card-title">${t.title}</div>
+                        <div class="card-sub">${t.desc}</div>
+                        <div style="display:flex; gap:8px;">
+                            <a href="${t.link || '#'}" target="_blank" class="btn">Start Test</a>
+                            <button class="btn btn-outline" onclick="copyText('${t.link || ''}')"><i class="fas fa-copy"></i> Copy Link</button>
+                        </div>
+                    </div>`;
+                });
+                document.getElementById('tests-list').innerHTML = html || '<p class="card-sub">No tests available yet.</p>';
+            });
+
+            // Notifications
+            onSnapshot(collection(db, "notifications"), (snap) => {
+                let html = '';
+                document.getElementById('notif-count').innerText = snap.size;
+                snap.forEach((d) => {
+                    const n = d.data();
+                    html += `<div class="card">
+                        <div class="card-title">${n.title}</div>
+                        <div class="card-sub">${n.desc}</div>
+                    </div>`;
+                });
+                document.getElementById('notif-list').innerHTML = html || '<p class="card-sub">No notifications.</p>';
+            });
+
+            loadChatMessages();
+        }
+
+        // Course Detail Modal
+        window.openCourseDetail = (id) => {
+            const c = allCoursesData.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('cd-title').innerText = c.title;
+            document.getElementById('cd-desc').innerText = c.desc;
+            document.getElementById('cd-pdf-link').href = c.pdf || '#';
+            document.getElementById('cd-test-link-text').innerText = c.link || 'No link attached';
+            currentSelectedLink = c.link || window.location.href;
+            openModal('course-detail-modal');
+        };
+
+        window.copyCourseLink = () => copyText(currentSelectedLink);
+        window.copyText = (txt) => {
+            navigator.clipboard.writeText(txt);
+            alert("Link Copied: " + txt);
+        };
+
+        // Favorites Logic
+        window.toggleFav = (id) => {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(x => x !== id);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('sk_favs', JSON.stringify(favorites));
+            renderFavorites();
+            // Refresh heart icons
+            const btns = document.querySelectorAll('.fav-btn');
+            initAppListeners();
+        };
+
+        function renderFavorites() {
+            const favItems = allCoursesData.filter(c => favorites.includes(c.id));
+            let html = '';
+            favItems.forEach(item => {
+                html += `<div class="card">
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-sub">${item.desc}</div>
+                    <button class="btn" onclick="openCourseDetail('${item.id}')">Open PDF & Links</button>
+                </div>`;
+            });
+            document.getElementById('fav-list').innerHTML = html || '<p class="card-sub">Abhi koi favorite course nahi hai.</p>';
+        }
+
+        // Chat System (Group & Admin)
+        window.switchChat = (type) => {
+            currentChatType = type;
+            document.getElementById('tab-group').classList.toggle('active', type === 'group');
+            document.getElementById('tab-admin').classList.toggle('active', type === 'admin');
+            loadChatMessages();
+        };
+
+        function loadChatMessages() {
+            const colName = currentChatType === 'group' ? 'group_chat' : `admin_chat_${currentUser.uid}`;
+            const q = query(collection(db, colName), orderBy("createdAt", "asc"));
+            onSnapshot(q, (snap) => {
+                let html = '';
+                snap.forEach((d) => {
+                    const m = d.data();
+                    const isSelf = m.uid === currentUser.uid ? 'self' : '';
+                    html += `<div class="msg ${isSelf}">
+                        <div class="msg-sender">${m.sender}</div>
+                        <div>${m.text}</div>
+                    </div>`;
+                });
+                const box = document.getElementById('chat-messages');
+                box.innerHTML = html || '<p class="card-sub" style="text-align:center;">Start conversation...</p>';
+                box.scrollTop = box.scrollHeight;
+            });
+        }
+
+        window.sendMessage = async () => {
+            const inp = document.getElementById('chat-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+            const colName = currentChatType === 'group' ? 'group_chat' : `admin_chat_${currentUser.uid}`;
+            await addDoc(collection(db, colName), {
+                text: text,
+                sender: document.getElementById('inp-name').value || currentUser.displayName,
+                uid: currentUser.uid,
+                createdAt: serverTimestamp()
+            });
+        };
+
+        // Admin Add Data to Firebase
+        window.addFirebaseData = async () => {
+            const type = document.getElementById('admin-type').value;
+            const title = document.getElementById('admin-title').value;
+            const desc = document.getElementById('admin-desc').value;
+            const pdf = document.getElementById('admin-pdf').value;
+            const link = document.getElementById('admin-link').value;
+
+            if (!title) return alert("Title zaroori hai!");
+
+            await addDoc(collection(db, type), {
+                title, desc, pdf, link, createdAt: serverTimestamp()
+            });
+
+            alert("Successfully Firebase mein add ho gaya!");
+            document.getElementById('admin-title').value = '';
+            document.getElementById('admin-desc').value = '';
+            document.getElementById('admin-pdf').value = '';
+            document.getElementById('admin-link').value = '';
+            closeModal('admin-modal');
+        };
+
+        // UI Navigation Helpers
+        window.switchTab = (secId, el) => {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+        };
+
+        window.openModal = (id) => document.getElementById(id).style.display = 'flex';
+        window.closeModal = (id) => document.getElementById(id).style.display = 'none';
+    </script>
+</body>
+</html>
